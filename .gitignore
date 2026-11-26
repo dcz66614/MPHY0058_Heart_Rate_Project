@@ -1,0 +1,12 @@
+# Video is ~118 MB, over GitHub's 100 MB file limit
+data/video_of_finger.MOV
+*.MOV
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Word lock files
+~$*.docx
