@@ -46,7 +46,7 @@ The CSV file has no header and two columns, time (s) and intensity. We loaded it
 
 ### 2.4 Problem 2: video
 
-The video (1080 × 1920 pixels, 1852 frames, nominal 29.98 fps) was read frame by frame with `cv2.VideoCapture`. Each frame was converted to greyscale with `cv2.cvtColor` (ITU-R BT.601 weights: Y = 0.299R + 0.587G + 0.114B), and the mean intensity across all pixels was stored. We used the whole frame rather than a small region because the finger covers the entire lens (Figure 3), and averaging about two million pixels removes most of the random noise in individual pixels. Each frame's timestamp was read from the video container (`CAP_PROP_POS_MSEC`) rather than calculated as the frame number divided by fps, since the frame rate was not constant. We also stored the mean red, green and blue values so the colour channels could be compared. The mean greyscale signal was plotted against time (Task 2.1) and processed with the same functions as in Problem 1 (Task 2.2).
+The video (1080 × 1920 pixels, 1852 frames, nominal 29.98 fps) was read frame by frame with `cv2.VideoCapture`. Each frame was converted to greyscale with `cv2.cvtColor` (ITU-R BT.601 weights: Y = 0.299R + 0.587G + 0.114B), and the mean intensity across all pixels was stored. We used the whole frame rather than a small region because the finger covers the entire lens (Figure 3), and averaging about two million pixels removes most of the random noise in individual pixels. Each frame's timestamp was read from the video container (`CAP_PROP_POS_MSEC`) rather than calculated as the frame number divided by fps, since the frame rate was not constant. We also stored the mean red, green and blue values so the colour channels could be compared. To test the whole-frame choice, each greyscale frame was also divided into an 8 × 8 grid of 135 × 240-pixel tiles (`cv2.resize` with `INTER_AREA` returns the tile means directly), and every tile was analysed separately. The mean greyscale signal was plotted against time (Task 2.1) and processed with the same functions as in Problem 1 (Task 2.2).
 
 ## 3. Results
 
@@ -82,6 +82,10 @@ Table 3 shows how the estimated HR depends on recording length. With only 5–20
 
 [[TABLE3]]
 
+Figure 7 shows the tile analysis. All 64 tiles have their dominant spectral peak at 71.5–71.6 bpm, the same as the whole frame, so the result is not driven by one bright or noisy patch. This agreement does not prove that every tile carries a true pulse, since an artefact shared by the whole frame would agree too. The centre of the frame, nearest the flash, is brightest (about 70 grey levels against 50 at the corners). The relative modulation (AC/DC) is the other way round, about 8 % in the centre and up to 14 % in the darker bottom rows, partly because the DC level is smaller there. SNR varies only from 10.2 to 10.9 dB. Keeping the best single tile or the 16 best tiles raises the SNR by about 0.2 dB over the whole frame, and because those tiles were chosen on the same data, even that gain is optimistic. For this video the whole-frame mean therefore loses almost nothing.
+
+[[FIG:fig11_video_roi_maps|Figure 7. The video split into an 8 × 8 grid of tiles. From left: mean grey level, relative pulse amplitude (AC/DC), pulse SNR and FFT heart rate of each tile.]]
+
 ## 4. Discussion
 
 **What the results mean.** Both recordings give plausible resting heart rates. The sensor value (about 56 bpm) is at the low end of the normal resting range of roughly 50–90 bpm (Spodick et al., 1992), which is common in fit young adults. The video value (about 72 bpm) is in the middle of that range. The two recordings were made separately, so they are not expected to match. In each recording the frequency-domain and time-domain methods agree within 1 bpm, so we are fairly confident that the pipeline picks up the pulse in each signal and not an artefact. We cannot say how accurate the values are in absolute terms, because no ECG or pulse oximeter was recorded at the same time.
@@ -103,7 +107,7 @@ Table 3 shows how the estimated HR depends on recording length. With only 5–20
 - Use the red channel, or pick the channel with the best SNR automatically, and add a signal-quality index that throws out windows with motion.
 - Use Welch's method or a short-time Fourier transform for a smoother HR over time, and follow the peak from one window to the next so the estimate does not jump to a harmonic.
 - Use adaptive peak detection (Elgendi, 2012) so the method copes with irregular rhythms, and use the beat-to-beat intervals for HRV analysis.
-- Process frames in real time on the phone, using a central region of interest and a smaller image to cut the computing cost.
+- Process frames in real time on the phone using a downsampled image or a fixed region of interest to cut the computing cost. Figure 7 suggests little accuracy is lost when the finger covers the lens; a partly covered lens or a moving finger would need automatic ROI selection, which we did not test.
 
 ## 5. Conclusion
 

@@ -1,0 +1,4 @@
+region of interest,mean level,AC/DC (%),HR FFT (bpm),SNR (dB)
+whole frame (all 64 tiles),60.47,9.41,71.53,10.69
+best single tile (r7c2),51.51,12.43,71.52,10.93
+top 16 tiles by SNR,56.35,10.78,71.53,10.87
