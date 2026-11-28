@@ -1,16 +1,16 @@
-                                           # MPHY0058 Group Coursework: Heart Rate from PPG Signals
+ # MPHY0058 Group Coursework: Heart Rate from PPG Signals
 
 Heart-rate estimation from (1) an optical finger sensor recording and (2) a smartphone video of a fingertip covering the camera lens.
 
-**Group:** [30]
+**Group:** 30
 
 | Name | GitHub username |
 |---|---|
-| [Chengze Du] | [@dcz66614](https://github.com/dcz66614) (Person A) |
-| [Zhengyao Luo] | [@Zhengyao779](https://github.com/Zhengyao779) |
-| [Zhengkang Shi] | [@dawson0412](https://github.com/dawson0412) |
-| [Quanchen Shi] | [@Shi333ly](https://github.com/Shi333ly) |
-| [Harry Zhang ] | [@And0RR](https://github.com/And0RR) |
+| Chengze Du | [@dcz66614](https://github.com/dcz66614) (Person A) |
+| Zhengyao Luo | [@Zhengyao779](https://github.com/Zhengyao779) |
+| Zhengkang Shi | [@dawson0412](https://github.com/dawson0412) |
+| Quanchen Shi | [@Shi333ly](https://github.com/Shi333ly) |
+| Harry Zhang  | [@And0RR](https://github.com/And0RR) |
 
 ## Method in one paragraph
 
