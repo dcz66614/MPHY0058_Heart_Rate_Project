@@ -10,3 +10,6 @@ venv/
 
 # Word lock files
 ~$*.docx
+
+# Submission zips built by make_submission.py
+dist/
