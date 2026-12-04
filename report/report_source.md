@@ -2,9 +2,9 @@
 
 MPHY0058 Introduction to Programming in Biomedical Engineering, Group Coursework (Signal and Image Processing)
 
-Group [number]. Members and GitHub usernames: [Name 1] (@[user1]); [Name 2] (@[user2]); [Name 3] (@[user3]); [Name 4] (@[user4]); [Name 5] (@[user5]).
+Group 30. Members and GitHub usernames: Chengze Du (@dcz66614); Zhengyao Luo (@Zhengyao779); Zhengkang Shi (@dawson0412); Quanchen Shi (@Shi333ly); Harry Zhang (@And0RR).
 
-GitHub repository: [https://github.com/PersonA/repository-name]
+GitHub repository: https://github.com/dcz66614/MPHY0058_Heart_Rate_Project
 
 ## 1. Introduction
 
@@ -46,7 +46,7 @@ The CSV file has no header and two columns, time (s) and intensity. We loaded it
 
 ### 2.4 Problem 2: video
 
-The video (1080 × 1920 pixels, 1852 frames, nominal 29.98 fps) was read frame by frame with `cv2.VideoCapture`. Each frame was converted to greyscale with `cv2.cvtColor` (ITU-R BT.601 weights: Y = 0.299R + 0.587G + 0.114B), and the mean intensity across all pixels was stored. We used the whole frame rather than a small region because the finger covers the entire lens (Figure 3), and averaging about two million pixels removes most of the random noise in individual pixels. Each frame's timestamp was read from the video container (`CAP_PROP_POS_MSEC`) rather than calculated as the frame number divided by fps, since the frame rate was not constant. We also stored the mean red, green and blue values so the colour channels could be compared. To test the whole-frame choice, each greyscale frame was also divided into an 8 × 8 grid of 135 × 240-pixel tiles (`cv2.resize` with `INTER_AREA` returns the tile means directly), and every tile was analysed separately. The mean greyscale signal was plotted against time (Task 2.1) and processed with the same functions as in Problem 1 (Task 2.2).
+The video (1080 × 1920 pixels, 1852 frames, nominal 29.98 fps) was read frame by frame with `cv2.VideoCapture`. Each frame was converted to greyscale with `cv2.cvtColor` (ITU-R BT.601 weights: Y = 0.299R + 0.587G + 0.114B), and the mean intensity across all pixels was stored. We used the whole frame rather than a small region because the finger covers the entire lens (Figure 3), and averaging about two million pixels removes most of the random noise in individual pixels. Each frame's timestamp was read from the video container (`CAP_PROP_POS_MSEC`) rather than calculated as the frame number divided by fps, since the frame rate was not constant. We also stored the mean red, green and blue values so the colour channels could be compared. To check the whole-frame choice, we also split each greyscale frame into an 8 × 8 grid of 135 × 240-pixel tiles and analysed every tile on its own (`cv2.resize` with `INTER_AREA` returns all the tile means in one call). The mean greyscale signal was plotted against time (Task 2.1) and processed with the same functions as in Problem 1 (Task 2.2).
 
 ## 3. Results
 
@@ -58,7 +58,7 @@ Figure 1 shows a clear periodic waveform with 28 beats. Each cycle is a sharp dr
 
 [[FIG:fig3_sensor_spectrum|Figure 2. FFT magnitude spectrum of the filtered sensor signal. The shaded region is the 40–180 bpm search band; the dashed line marks the dominant peak at 0.927 Hz (55.6 bpm). Smaller peaks near 1.9 and 2.8 Hz are harmonics.]]
 
-The spectrum (Figure 2) has one clear peak at 0.927 Hz, which gives an **HR of 55.6 bpm**. The smaller peaks at about two and three times that frequency are harmonics caused by the non-sinusoidal pulse shape. Peak detection found 26 beats, and the median IBI gives **55.1 bpm** (mean 55.5 bpm). The two methods agree within 0.5 bpm, which is well inside the 2 bpm FFT resolution. The sliding-window HR ranged from 52.9 to 58.0 bpm, and the IBI SD was 57 ms, which is typical beat-to-beat variability at rest. Part of it may be linked to breathing, but breathing was not recorded.
+The spectrum (Figure 2) has one clear peak at 0.927 Hz, which gives an **HR of 55.6 bpm**. The smaller peaks at about two and three times that frequency are harmonics caused by the non-sinusoidal pulse shape. Peak detection found 26 beats, and the median IBI gives **55.1 bpm** (mean 55.5 bpm). The two methods agree within 0.5 bpm, which is well inside the 2 bpm FFT resolution. The sliding-window HR ranged from 52.9 to 58.0 bpm, and the IBI SD was 57 ms, which is typical beat-to-beat variability at rest. Part of it may be linked to breathing, but breathing was not recorded. To see how much noise the method tolerates, we added white noise to the raw signal (50 seeded runs per level; notebook Section A.5). With noise up to twice the size of the band-passed pulse (in standard deviation), every estimate stayed within 1 bpm of the clean value. At four times the pulse size, one run in 50 locked onto a wrong peak. White noise is a best case, because most of it lies outside the 0.67–3 Hz band and is filtered out.
 
 ### 3.2 Problem 2: video
 
@@ -111,18 +111,19 @@ Figure 7 shows the tile analysis. All 64 tiles have their dominant spectral peak
 
 ## 5. Conclusion
 
-We wrote one Python pipeline that estimates heart rate from a PPG signal. It resamples the signal onto a uniform grid, applies a zero-phase band-pass filter, finds the peak of a windowed, zero-padded FFT, and checks the result by detecting individual beats. It gives 55.6 bpm for the optical sensor and 71.5 bpm for the fingertip video, and in both cases the beat detector agrees within 1 bpm. The phone video gave a pulse signal at least as clean as the dedicated sensor, which suggests that a camera with its flash is good enough for resting HR if the recording is about 30 s or longer and the finger is kept still. We could not test accuracy against a reference device, and that would be the next step.
+We wrote one Python pipeline that estimates heart rate from a PPG signal. It resamples the signal onto a uniform grid, applies a zero-phase band-pass filter, finds the peak of a windowed, zero-padded FFT, and checks the result by detecting individual beats. It gives 55.6 bpm for the optical sensor and 71.5 bpm for the fingertip video, and in both cases the beat detector agrees within 1 bpm. For the phone video the two methods agreed about as closely as for the dedicated sensor, and every part of the frame gave the same rate. This suggests that a camera with its flash can measure resting HR if the recording is about 30 s or longer and the finger is kept still. We could not test accuracy against a reference device, and that would be the next step.
 
 ## 6. Team contributions and version control
 
-[Person A] set up the project folder, notebook, report document and `data/` folder, initialised the Git repository in VS Code, published it to GitHub and invited the other members as collaborators. All members cloned the repository and worked on the `main` branch, pulling before starting work and pushing after every commit. [Fill in each member's contribution, e.g. Name 2: Problem 1 code; Name 3: Problem 2 frame extraction; Name 4: discussion and references; Name 5: figures and README.]
+Chengze Du (@dcz66614) was Person A: they set up the project folder, notebook, report document and data folder, initialised the Git repository in VS Code, published it to GitHub and invited the other members. They also added the spatial region-of-interest analysis of the video (8 × 8 grid, Figure 7) and did the final check of the report before submission. Zhengyao Luo (@Zhengyao779) rewrote the README with the member list, method summary, run instructions and results. Quanchen Shi (@Shi333ly) added the group details and this contributions section to the report and exported the PDF. Zhengkang Shi (@dawson0412) added the noise-robustness test for Problem 1 (notebook Section A.5, `sensor_noise_robustness.csv`). Harry Zhang (@And0RR) was assigned the submission packaging task, which covers `make_submission.py` for building the Moodle ZIP and the dist/ entry in .gitignore. All members cloned the repository, worked on the `main` branch, pulled before starting work and pushed after every commit.
 
 ## 7. Declaration of AI use
 
 This coursework falls under UCL Category 2 (AI used in an assistive way). The following AI tools were used:
 
-- **Anthropic Claude Opus 5.5** (model `claude-opus-5-5`, through the Claude Code desktop app): helped write the analysis code in the Jupyter notebook and the first draft of this report, and checked the reference details against PubMed. A separate Claude Opus 5.5 sub-agent opened every DOI link and compared it with Crossref metadata to confirm that each reference exists and is cited correctly.
+- **Anthropic Claude Opus 5.5** (model `claude-opus-5-5`, through the Claude Code desktop app): helped write the analysis code in the Jupyter notebook (including the region-of-interest analysis and the noise-robustness test), the README text, `make_submission.py` and the first draft of this report, and checked the reference details against PubMed. A separate Claude Opus 5.5 sub-agent opened every DOI link and compared it with Crossref metadata to confirm that each reference exists and is cited correctly.
 - **OpenAI Codex CLI 0.169.0 with GPT-6.2-sol**: reviewed the notebook code and suggested fixes (checks on timestamps and filter limits, a harmonic warning, filtering each segment separately in the duration test, computing the SNR on the unfiltered spectrum, and more careful wording of some claims). We checked each suggestion before applying it, and the main results did not change.
+- **OpenAI Codex (GPT-6)**, used by Zhengkang Shi: helped integrate the noise-robustness test into the notebook (Section A.5), correct how the number of runs is reported, fill in the project details and check that the notebook runs.
 - **Google Antigravity CLI 1.5.17 with Gemini 4 Neon**: proofread and polished the English throughout the report.
 - **"humanizer" skill for Claude Code**: used to edit the report wording so that it reads more plainly and naturally.
 
