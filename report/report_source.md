@@ -123,7 +123,7 @@ This coursework falls under UCL Category 2 (AI used in an assistive way). The fo
 
 - **Anthropic Claude Opus 5.5** (model `claude-opus-5-5`, through the Claude Code desktop app): helped write the analysis code in the Jupyter notebook (including the region-of-interest analysis and the noise-robustness test), the README text, `make_submission.py` and the first draft of this report, and checked the reference details against PubMed. A separate Claude Opus 5.5 sub-agent opened every DOI link and compared it with Crossref metadata to confirm that each reference exists and is cited correctly.
 - **OpenAI Codex CLI 0.169.0 with GPT-6.2-sol**: reviewed the notebook code and suggested fixes (checks on timestamps and filter limits, a harmonic warning, filtering each segment separately in the duration test, computing the SNR on the unfiltered spectrum, and more careful wording of some claims). We checked each suggestion before applying it, and the main results did not change.
-- **OpenAI Codex (GPT-6)**, used by Zhengkang Shi: helped integrate the noise-robustness test into the notebook (Section A.5), correct how the number of runs is reported, fill in the project details and check that the notebook runs.
+- **OpenAI ChatGPT 6.1o**, used by Zhengkang Shi: checked whether the code for the noise-robustness test (notebook Section A.5) ran correctly and pointed out errors.
 - **Google Antigravity CLI 1.5.17 with Gemini 4 Neon**: proofread and polished the English throughout the report.
 - **"humanizer" skill for Claude Code**: used to edit the report wording so that it reads more plainly and naturally.
 
